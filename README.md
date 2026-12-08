@@ -3,6 +3,7 @@ Extracts IGHV4-34 from VDJ 10x single cell data and summarizes somatic mutations
 
 
 
+
 ## Installation and Setup
 
 
@@ -16,7 +17,7 @@ sbatch \
 
 **STEP1: Run VDJ rscript**
 ```{r}
-Rscript extract_vdj_regions_updated_refined_10272026.R \
+Rscript  summarize_ighv4_34_sequences.R \
    --filtered_contigs_10x /path/to/10x_generated/filtered_contig_annotations.csv \
    --mixbcr_clones /path/to/mixcr_bcr_results.clones.tsv \
    --outname 1_APDS2_IMMB
