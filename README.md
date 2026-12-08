@@ -28,9 +28,21 @@ Extracts IGHV4-34 from VDJ 10x single cell data and summarizes somatic mutations
 git clone https://github.com/tbrunetti/summarize_Bcell_antibody_mutations.git
 ```
 
+2. Download the matching MiXCR singularity/apptainer container image
+```
+cd summarize_Bcell_antibody_mutations
+wget -c  \
+   https://github.com/tbrunetti/summarize_Bcell_antibody_mutations/releases/download/v1.0.0_mixcr_v4.7.0/v1.0.0_mixcr_v4.7.0.sif.md5 \
+   https://github.com/tbrunetti/summarize_Bcell_antibody_mutations/releases/download/v1.0.0_mixcr_v4.7.0/v1.0.0_mixcr_v4.7.0.sif
+```
+3. Make sure the download completed properly.  Should return: `v1.0.0_mixcr_v4.7.0.sif: OK`  
+```
+md5sum -c v1.0.0_mixcr_v4.7.0.sif.md5
+```
 
 ## Usage
 **STEP0: Run MiXCR**  
+This step can take a bit of compute power.  Currently it is set up to be compatible with a HPC that utilizes SLURM. The command below can be run directly on the head node after updating the paramters to fit your file path locations.  This command will submit a batch job to the SLURM scheduler. 
 ```{bash}
 sbatch \
     --export=ALL,license="/path/to/mi.license",sif_image="/path/to/mixcr.sif",r1_fastq="/path/to/R1.fastq.gz",r2_fastq="/path/to/R2.fastq.gz",outdir="/path/to/output/",outname_prefix="4_HC_61_mixcr_results" \
@@ -51,6 +63,7 @@ sbatch \
 <br><br>    
 
 **STEP1: Run VDJ Rscript**  
+This step runs near instantaneously with limited computational resources and can be run locally after you have installed the proper R libraries on your computer.  No HPC necessary.    
 ```{r}
 Rscript  summarize_ighv4_34_sequences.R \
    --filtered_contigs_10x /path/to/10x_generated/filtered_contig_annotations.csv \
