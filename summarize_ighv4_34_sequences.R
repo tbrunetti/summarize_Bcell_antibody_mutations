@@ -1,14 +1,8 @@
-# usage
-# Rscript extract_vdj_regions_updated_refined_10272026.R \
-#   --filtered_contigs_10x ~/personal-drive/Roberta_Pelanda/scRNA_PI3K_patients_07142022/from_Ryan_Sheridan/10X\ pelanda_vdj\ APDS2\ July\ 2021/1_APDS2_62921_IMMB_B_cell_filtered_contig_annotations.csv \
-#   --mixbcr_clones ~/personal-drive/Roberta_Pelanda/scRNA_PI3K_patients_07142022/pelanda_vdj_mixcr_bcr_reanalysis_imgt_10142026/1_APDS2_62921_IMMB_B_cell_mixcr_10232026/1_APDS2_62921_IMMB_B_cell_mixcr_bcr_results_10232026.clones.tsv \
-#   --outname 1_APDS2_IMMB
-
-
 library(optparse)
 library(tidyverse)
 library(Biostrings)
 library(pwalign)
+library(openxlsx2)
 data("BLOSUM62", package = "Biostrings")
 
 option_list <- list(
